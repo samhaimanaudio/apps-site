@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter Remote: Support</title>
+<style>:root{color-scheme:light dark}body{overflow-wrap:break-word;font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:0 auto;padding:32px 20px 64px;color:#1c1c1e;background:#fff}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:32px 0 8px}a{color:#0a66c2}ul,ol{padding-left:22px}li{margin:6px 0}footer{margin-top:48px;font-size:15px;color:#6b6b70}@media(prefers-color-scheme:dark){body{color:#eee;background:#111}a{color:#6ab0ff}footer{color:#9a9aa0}}</style>
+</head>
+<body>
+<h1>Meter Remote for iPhone and iPad: Support</h1>
+<h2>Start measuring</h2>
+<ol>
+<li>Open the app and tap "This iPhone" or "This iPad".</li>
+<li>Allow the microphone.</li>
+<li>Play something. The readings start at once. The result reads "Measuring" until 10 seconds have been measured, then "In spec" or "Out of spec".</li>
+</ol>
+<p>The target is EBU R128 until you change it. Tap the ... button, then "Input, output, standard and look".</p>
+<h2>What the readings mean</h2>
+<ul>
+<li>Integrated: the loudness of everything since the last reset.</li>
+<li>Short-term: the last 3 seconds. Momentary: the last 400 milliseconds.</li>
+<li>True peak max: the highest true peak since the last reset.</li>
+<li>Range: loudness range, in LU.</li>
+<li>PLR: true peak max minus integrated. PSR: the recent true peak minus short-term.</li>
+<li>Correlation: +1 is mono, 0 is unrelated, below 0 is out of phase.</li>
+</ul>
+<p>To start over: the ... button, then "Reset the measurement".</p>
+<h2>Questions</h2>
+<p><strong>It says microphone access is off.</strong> Settings &gt; Privacy &amp; Security &gt; Microphone, and turn on Meter.</p>
+<p><strong>Can I use an audio interface?</strong> Yes, one that iOS recognises as an audio input. Connect it, then open "Input, output, standard and look" and pick it, or leave "Automatic" on. When an input has several channels you can measure all of them or pick some.</p>
+<p><strong>Why does the built-in microphone read one channel?</strong> It is measured as the number of channels iOS provides, often one. One channel is measured as mono.</p>
+<p><strong>Is it a sound level (dB SPL) meter?</strong> No. Readings are relative to digital full scale. Do not use it for hearing safety.</p>
+<p><strong>My reading is different from another meter.</strong> Make sure both measure the same signal, over the same time, at the same level, starting from a reset. If your input has a gain control, use "Input level &gt; Match a known level" with a steady signal whose level you know.</p>
+<p><strong>It howls.</strong> "Listen to the input" is on and a speaker is feeding the microphone. Turn it off or use headphones.</p>
+<p><strong>The dialogue targets.</strong> For targets that judge dialogue only, the app estimates which parts are speech by itself. Treat those readings as a guide.</p>
+<p><strong>Does it keep measuring in the background?</strong> No. It stops when you leave the app and goes on when you come back.</p>
+<h2>With Meter on a Mac</h2>
+<p>This part is optional and needs Meter, a separate Mac program.</p>
+<ul>
+<li>Turn on Second screen in Meter's Settings on the Mac. The Mac appears under "Meters on this network".</li>
+<li>If it does not: both must be on the same network, and Meter must be allowed in Settings &gt; Privacy &amp; Security &gt; Local Network. Some guest networks keep devices apart. You can also type the address the Mac shows under its QR code.</li>
+<li>To use the device as a microphone or output, connect first, then pick it in Meter's Settings on the Mac. For the microphone, the device asks you to allow that Mac the first time. "Microphone in use" and a Stop button show while it runs.</li>
+<li>The app shows the Mac's readings. It does not change anything on the Mac.</li>
+</ul>
+<h2>Contact</h2>
+<p><a href="https://github.com/samhaimanaudio/apps-site/issues/new">Write a message on GitHub</a>. It needs a free GitHub account, and what you write there is public, so leave out anything private.</p>
+<p>Please say which device and iOS or iPadOS version you have, and what input you were measuring.</p>
+<h2>Privacy</h2>
+<p><a href="privacy.html">Meter Remote: Privacy</a></p><footer><a href="support.html">Support</a> &nbsp; <a href="privacy.html">Privacy</a></footer>
+</body>
+</html>

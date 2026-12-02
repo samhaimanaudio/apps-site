@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter Remote: Privacy</title>
+<style>:root{color-scheme:light dark}body{overflow-wrap:break-word;font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:0 auto;padding:32px 20px 64px;color:#1c1c1e;background:#fff}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:32px 0 8px}a{color:#0a66c2}ul,ol{padding-left:22px}li{margin:6px 0}footer{margin-top:48px;font-size:15px;color:#6b6b70}@media(prefers-color-scheme:dark){body{color:#eee;background:#111}a{color:#6ab0ff}footer{color:#9a9aa0}}</style>
+</head>
+<body>
+<h1>Meter Remote for iPhone and iPad: Privacy</h1>
+<p>Last updated 2 December 2026</p>
+<p>Meter Remote is a loudness meter for iPhone and iPad. It can also show the readings of Meter, a separate program, running on a Mac on your local network. This page is about the iPhone and iPad app only.</p>
+<h2>In short</h2>
+<ul>
+<li>The app has no account, no analytics, no advertising and no tracking, and contains no analytics or advertising code from anyone else.</li>
+<li>Nothing is sent to the developer. The developer has no server for this app.</li>
+<li>Audio is measured as it arrives. It is not recorded.</li>
+<li>Audio leaves your device only if you connect to Meter on a Mac and the device is picked there as a microphone.</li>
+</ul>
+<h2>Microphone and other audio inputs</h2>
+<p>The app asks for the microphone so that it can measure it. The same permission covers headsets and audio interfaces you connect.</p>
+<p>When you measure with the device, the sound is turned into readings in memory and discarded. It is not stored and is not sent anywhere. If you turn on "Listen to the input", the sound is played through the output you chose, which can be a wireless one.</p>
+<p>When you have connected to Meter on a Mac, the device is offered there as a microphone and as an output.</p>
+<ul>
+<li>If it is picked on the Mac as a microphone, the app asks you first, the first time for each Mac. Nothing is sent unless you choose Allow. The app then sends the sound of its input to that Mac until you press Stop, the Mac stops using it, you choose another source in the app, the connection ends, or the app leaves the screen. The whole time, the app shows "Microphone in use by" and the Mac's name, and iOS shows its own microphone indicator. The app remembers the Macs you allowed, by the name it shows for them, and asks again after you press Stop.</li>
+<li>If it is picked on the Mac as an output, the Mac sends the sound it is measuring to your device, which plays it and keeps no copy.</li>
+</ul>
+<p>Connect only to a Mac you trust. You can turn the microphone off at any time in Settings &gt; Privacy &amp; Security &gt; Microphone &gt; Meter. The rest of the app keeps working.</p>
+<h2>Local network</h2>
+<p>The app asks for local network access so that it can find Meter on Macs on your network and connect to the one you choose. It looks for them while it is open, and it does not accept incoming connections.</p>
+<p>When connected, the app receives that Mac's readings: loudness, peaks, channel names, the delivery target and the look in use. It sends the Mac:</p>
+<ul>
+<li>the kind of device ("iPhone" or "iPad", not its name)</li>
+<li>an identifier that iOS gives to this developer's apps on your device, so that the Mac can recognise the same device when it reconnects</li>
+<li>the sample rate and channel counts of its audio</li>
+<li>short status messages about its audio, for example whether the microphone is allowed or that a call interrupted it</li>
+</ul>
+<p>Like any network connection, it also shows the Mac your device's network address. The Mac program can write the status messages and that address to a log file on that Mac.</p>
+<p>The connection is not encrypted. Other people on the same network could be able to see the readings, or to listen while audio is being sent. Use a network you trust. If you type an address yourself, the app connects to the address you typed.</p>
+<p>Local network access can be turned off at any time in Settings &gt; Privacy &amp; Security &gt; Local Network &gt; Meter.</p>
+<h2>What is kept on your device</h2>
+<p>Only settings, in the app's own storage: the names of the Macs you allowed to use the microphone, the Mac or address you last used (and its last network address), the address you typed, the delivery target, the custom target and ceiling, the look, whether big numbers are on, the input and channels you picked, and the input level of each input. They may be part of your device backups. Deleting the app removes them from the device.</p>
+<h2>What the developer receives</h2>
+<p>Nothing, from the app. If you write for support, your message is used only to answer you. It is posted on GitHub, where anyone can read it with your GitHub name, under GitHub's privacy policy. You can ask for them to be deleted.</p>
+<p>Apple may give developers aggregated statistics and crash reports from people who agreed to share them with developers in the settings of their device. That is run by Apple under Apple's privacy policy.</p>
+<h2>Sharing, children and your choices</h2>
+<p>There is nothing to sell or share with anyone, and no data about anyone, including children, is collected by the developer. Because the developer holds no data from the app, there is normally nothing to access or delete. If you wrote for support, ask there and you will get an answer within 30 days.</p>
+<h2>Changes</h2>
+<p>This page will be updated before any version of the app that handles information differently is released.</p>
+<h2>Contact</h2>
+<p><a href="https://github.com/samhaimanaudio/apps-site/issues/new">Write a message on GitHub</a>. It needs a free GitHub account, and what you write there is public, so leave out anything private.</p><footer><a href="support.html">Support</a> &nbsp; <a href="privacy.html">Privacy</a></footer>
+</body>
+</html>

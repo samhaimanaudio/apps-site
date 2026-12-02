@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Builds the public pages from the Meter repo's text (ios/appstore/privacy.md and support.md).
+The contact link is CONTACT below; no e-mail address is ever printed (the build stops if one is found)."""
+import html, pathlib, re, sys
+HERE = pathlib.Path(__file__).parent
+SRC = pathlib.Path.home() / "AppDevelopment/Meter/ios/appstore"
+CONTACT = (HERE / "contact-url.txt").read_text().strip() if (HERE / "contact-url.txt").exists() else ""
+CSS = ":root{color-scheme:light dark}body{overflow-wrap:break-word;font:17px/1.55 -apple-system,system-ui,sans-serif;max-width:680px;margin:0 auto;padding:32px 20px 64px;color:#1c1c1e;background:#fff}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:32px 0 8px}a{color:#0a66c2}ul,ol{padding-left:22px}li{margin:6px 0}footer{margin-top:48px;font-size:15px;color:#6b6b70}@media(prefers-color-scheme:dark){body{color:#eee;background:#111}a{color:#6ab0ff}footer{color:#9a9aa0}}"
+def inline(t):
+    t = html.escape(t, quote=False)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+def md(text):
+    out, lst = [], None
+    for line in text.split("\n"):
+        m = re.match(r"(- |\d+\. )(.*)", line); kind = None if not m else ("ul" if m[1] == "- " else "ol")
+        if lst and kind != lst: out.append(f"</{lst}>"); lst = None
+        if m:
+            if not lst: out.append(f"<{kind}>"); lst = kind
+            out.append(f"<li>{inline(m[2])}</li>")
+        elif line.startswith("## "): out.append(f"<h2>{inline(line[3:])}</h2>")
+        elif line.startswith("# "): out.append(f"<h1>{inline(line[2:])}</h1>")
+        elif line.strip(): out.append(f"<p>{inline(line)}</p>")
+    if lst: out.append(f"</{lst}>")
+    return "\n".join(out)
+def page(title, body): return f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{html.escape(title)}</title>\n<style>{CSS}</style>\n</head>\n<body>\n{body}\n</body>\n</html>\n'
+contact = f'<p><a href="{CONTACT}">Write a message on GitHub</a>. It needs a free GitHub account, and what you write there is public, so leave out anything private.</p>' if CONTACT else "<p>CONTACT NOT SET</p>"
+privacy = (SRC / "privacy.md").read_text(); support = (SRC / "support.md").read_text()
+privacy = re.sub(r"\n## Contact\n.*", "\n", privacy, flags=re.S)
+privacy = privacy.replace("ask at the address below and you will get", "ask there and you will get")
+privacy = privacy.replace("If you write for support, your message and anything you attach are used only to answer you.", "If you write for support, your message is used only to answer you. It is posted on GitHub, where anyone can read it with your GitHub name, under GitHub's privacy policy.")
+support, n = re.subn(r"\nContact: \S+@\S+\n", "\n", support); assert n == 1, "the source text changed: check the contact line"
+support = support.split("\n## Privacy")[0]
+ASK = "Please say which device and iOS or iPadOS version you have, and what input you were measuring."
+assert ASK in support; support = support.replace(ASK + "\n", "")
+assert "It is posted on GitHub" in privacy and "ask there and you" in privacy
+nav = '<footer><a href="support.html">Support</a> &nbsp; <a href="privacy.html">Privacy</a></footer>'
+pages = {
+ "meter-remote/privacy.html": page("Meter Remote: Privacy", md(privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
+ "meter-remote/support.html": page("Meter Remote: Support", md(support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Meter Remote: Privacy</a></p>' + nav),
+ "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>'),
+}
+for p, t in pages.items():
+    if re.search(r"[\w.+-]+@[\w-]+\.\w+", t): sys.exit(f"{p}: an e-mail address is in the page")
+    (HERE / p).write_text(t); print(p, len(t))
+if not CONTACT: print("CONTACT NOT SET: do not publish")
