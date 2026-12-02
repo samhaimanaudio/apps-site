@@ -32,6 +32,7 @@ support, n = re.subn(r"\nContact: \S+@\S+\n", "\n", support); assert n == 1, "th
 support = support.split("\n## Privacy")[0]
 ASK = "Please say which device and iOS or iPadOS version you have, and what input you were measuring."
 assert ASK in support; support = support.replace(ASK + "\n", "")
+privacy = privacy.replace("You can ask for them to be deleted.", "You can ask for it to be deleted.")
 assert "It is posted on GitHub" in privacy and "ask there and you" in privacy
 nav = '<footer><a href="support.html">Support</a> &nbsp; <a href="privacy.html">Privacy</a></footer>'
 pages = {
