@@ -35,10 +35,20 @@ assert ASK in support; support = support.replace(ASK + "\n", "")
 privacy = privacy.replace("You can ask for them to be deleted.", "You can ask for it to be deleted.")
 assert "It is posted on GitHub" in privacy and "ask there and you" in privacy
 nav = '<footer><a href="support.html">Support</a> &nbsp; <a href="privacy.html">Privacy</a></footer>'
-pages = {
+# Remote for Onkyo (Mac), from the OnkyoRemote repo's appstore/ text.
+RSRC = pathlib.Path.home() / "AppDevelopment/OnkyoRemote/appstore"
+r_privacy = (RSRC / "privacy.md").read_text().rstrip() + "\n- If you write for support, your message is posted on GitHub, where anyone can read it with your GitHub name, under GitHub's privacy policy.\n"
+r_support = (RSRC / "support.md").read_text()
+R_ASK = "Please say which receiver model and which macOS version you have."
+pages_r = {
+ "remote-for-onkyo/privacy.html": page("Remote for Onkyo: Privacy", md(r_privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
+ "remote-for-onkyo/support.html": page("Remote for Onkyo: Support", md(r_support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{R_ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Remote for Onkyo: Privacy</a></p>' + nav),
+}
+(HERE / "remote-for-onkyo").mkdir(exist_ok=True)
+pages = {**pages_r,
  "meter-remote/privacy.html": page("Meter Remote: Privacy", md(privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
  "meter-remote/support.html": page("Meter Remote: Support", md(support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Meter Remote: Privacy</a></p>' + nav),
- "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>'),
+ "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>\n<h2>Remote for Onkyo for Mac</h2>\n<p><a href="remote-for-onkyo/support.html">Support</a> &nbsp; <a href="remote-for-onkyo/privacy.html">Privacy</a></p>'),
 }
 for p, t in pages.items():
     if re.search(r"[\w.+-]+@[\w-]+\.\w+", t): sys.exit(f"{p}: an e-mail address is in the page")
