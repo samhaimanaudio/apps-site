@@ -45,10 +45,20 @@ pages_r = {
  "remote-for-onkyo/support.html": page("Remote for Onkyo: Support", md(r_support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{R_ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Remote for Onkyo: Privacy</a></p>' + nav),
 }
 (HERE / "remote-for-onkyo").mkdir(exist_ok=True)
-pages = {**pages_r,
+# ZenTime (iPhone), from the blocker repo's appstore/ text.
+ZSRC = pathlib.Path.home() / "AppDevelopment/blocker/appstore"
+z_privacy = (ZSRC / "privacy.md").read_text().rstrip() + "\n- If you write for support, your message is posted on GitHub, where anyone can read it with your GitHub name, under GitHub's privacy policy.\n"
+z_support = (ZSRC / "support.md").read_text()
+Z_ASK = "Please say which iPhone and which iOS version you have."
+pages_z = {
+ "zentime/privacy.html": page("ZenTime: Privacy", md(z_privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
+ "zentime/support.html": page("ZenTime: Support", md(z_support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{Z_ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">ZenTime: Privacy</a></p>' + nav),
+}
+(HERE / "zentime").mkdir(exist_ok=True)
+pages = {**pages_r, **pages_z,
  "meter-remote/privacy.html": page("Meter Remote: Privacy", md(privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
  "meter-remote/support.html": page("Meter Remote: Support", md(support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Meter Remote: Privacy</a></p>' + nav),
- "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>\n<h2>Remote for Onkyo for Mac</h2>\n<p><a href="remote-for-onkyo/support.html">Support</a> &nbsp; <a href="remote-for-onkyo/privacy.html">Privacy</a></p>'),
+ "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>\n<h2>Remote for Onkyo for Mac</h2>\n<p><a href="remote-for-onkyo/support.html">Support</a> &nbsp; <a href="remote-for-onkyo/privacy.html">Privacy</a></p>\n<h2>ZenTime for iPhone</h2>\n<p><a href="zentime/support.html">Support</a> &nbsp; <a href="zentime/privacy.html">Privacy</a></p>'),
 }
 for p, t in pages.items():
     if re.search(r"[\w.+-]+@[\w-]+\.\w+", t): sys.exit(f"{p}: an e-mail address is in the page")
