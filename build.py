@@ -75,10 +75,20 @@ pages_p = {
  "practicelog/support.html": page("PracticeLog: Support", md(p_support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{P_ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">PracticeLog: Privacy</a></p>' + nav),
 }
 (HERE / "practicelog").mkdir(exist_ok=True)
-pages = {**pages_p, **pages_r, **pages_z, **pages_l,
+# VoiceFix (iPhone), from the voicefix repo's appstore/ text.
+VSRC = pathlib.Path.home() / "AppDevelopment/voicefix/appstore"
+v_privacy = (VSRC / "privacy.md").read_text().rstrip() + "\n- If you write for support, your message is posted on GitHub, where anyone can read it with your GitHub name, under GitHub's privacy policy.\n"
+v_support = (VSRC / "support.md").read_text()
+V_ASK = "Please say which iPhone and which iOS version you have, and what kind of file you opened."
+pages_v = {
+ "voicefix/privacy.html": page("VoiceFix: Privacy", md(v_privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
+ "voicefix/support.html": page("VoiceFix: Support", md(v_support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{V_ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">VoiceFix: Privacy</a></p>' + nav),
+}
+(HERE / "voicefix").mkdir(exist_ok=True)
+pages = {**pages_v, **pages_p, **pages_r, **pages_z, **pages_l,
  "meter-remote/privacy.html": page("Meter Remote: Privacy", md(privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
  "meter-remote/support.html": page("Meter Remote: Support", md(support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Meter Remote: Privacy</a></p>' + nav),
- "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>\n<h2>Remote for Onkyo for Mac</h2>\n<p><a href="remote-for-onkyo/support.html">Support</a> &nbsp; <a href="remote-for-onkyo/privacy.html">Privacy</a></p>\n<h2>ZenTime for iPhone</h2>\n<p><a href="zentime/support.html">Support</a> &nbsp; <a href="zentime/privacy.html">Privacy</a></p>\n<h2>Lakeridge Lights for iPhone and iPad</h2>\n<p><a href="lakeridge-lights/support.html">Support</a> &nbsp; <a href="lakeridge-lights/privacy.html">Privacy</a></p>\n<h2>PracticeLog for iPhone</h2>\n<p><a href="practicelog/support.html">Support</a> &nbsp; <a href="practicelog/privacy.html">Privacy</a></p>'),
+ "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>\n<h2>Remote for Onkyo for Mac</h2>\n<p><a href="remote-for-onkyo/support.html">Support</a> &nbsp; <a href="remote-for-onkyo/privacy.html">Privacy</a></p>\n<h2>ZenTime for iPhone</h2>\n<p><a href="zentime/support.html">Support</a> &nbsp; <a href="zentime/privacy.html">Privacy</a></p>\n<h2>Lakeridge Lights for iPhone and iPad</h2>\n<p><a href="lakeridge-lights/support.html">Support</a> &nbsp; <a href="lakeridge-lights/privacy.html">Privacy</a></p>\n<h2>PracticeLog for iPhone</h2>\n<p><a href="practicelog/support.html">Support</a> &nbsp; <a href="practicelog/privacy.html">Privacy</a></p>\n<h2>VoiceFix for iPhone</h2>\n<p><a href="voicefix/support.html">Support</a> &nbsp; <a href="voicefix/privacy.html">Privacy</a></p>'),
 }
 for p, t in pages.items():
     if re.search(r"[\w.+-]+@[\w-]+\.\w+", t): sys.exit(f"{p}: an e-mail address is in the page")
