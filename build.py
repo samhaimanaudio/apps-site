@@ -115,10 +115,20 @@ pages_ra = {
  "readaloud/support.html": page("ReadAloud: Support", md(ra_support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{RA_ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">ReadAloud: Privacy</a></p>' + nav),
 }
 (HERE / "readaloud").mkdir(exist_ok=True)
-pages = {**pages_ra, **pages_b, **pages_w, **pages_v, **pages_p, **pages_r, **pages_z, **pages_l,
+# Hum (iPhone), from the tinnitus repo's appstore/ text.
+HSRC = pathlib.Path.home() / "AppDevelopment/tinnitus/appstore"
+h_privacy = (HSRC / "privacy.md").read_text().rstrip() + "\n- If you write for support, your message is posted on GitHub, where anyone can read it with your GitHub name, under GitHub's privacy policy.\n"
+h_support = (HSRC / "support.md").read_text()
+H_ASK = "Please say which iPhone and which iOS version you have, and which headphones you use."
+pages_h = {
+ "tinnitus/privacy.html": page("Hum: Privacy", md(h_privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
+ "tinnitus/support.html": page("Hum: Support", md(h_support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{H_ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Hum: Privacy</a></p>' + nav),
+}
+(HERE / "tinnitus").mkdir(exist_ok=True)
+pages = {**pages_h, **pages_ra, **pages_b, **pages_w, **pages_v, **pages_p, **pages_r, **pages_z, **pages_l,
  "meter-remote/privacy.html": page("Meter Remote: Privacy", md(privacy) + "\n<h2>Contact</h2>\n" + contact + nav),
  "meter-remote/support.html": page("Meter Remote: Support", md(support) + "\n<h2>Contact</h2>\n" + contact + f"\n<p>{ASK}</p>" + '\n<h2>Privacy</h2>\n<p><a href="privacy.html">Meter Remote: Privacy</a></p>' + nav),
- "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>\n<h2>Remote for Onkyo for Mac</h2>\n<p><a href="remote-for-onkyo/support.html">Support</a> &nbsp; <a href="remote-for-onkyo/privacy.html">Privacy</a></p>\n<h2>ZenTime for iPhone</h2>\n<p><a href="zentime/support.html">Support</a> &nbsp; <a href="zentime/privacy.html">Privacy</a></p>\n<h2>Lakeridge Lights for iPhone and iPad</h2>\n<p><a href="lakeridge-lights/support.html">Support</a> &nbsp; <a href="lakeridge-lights/privacy.html">Privacy</a></p>\n<h2>PracticeLog for iPhone</h2>\n<p><a href="practicelog/support.html">Support</a> &nbsp; <a href="practicelog/privacy.html">Privacy</a></p>\n<h2>VoiceFix for iPhone</h2>\n<p><a href="voicefix/support.html">Support</a> &nbsp; <a href="voicefix/privacy.html">Privacy</a></p>\n<h2>WindDown for iPhone</h2>\n<p><a href="winddown/support.html">Support</a> &nbsp; <a href="winddown/privacy.html">Privacy</a></p>\n<h2>BabyMonitor for iPhone</h2>\n<p><a href="babymonitor/support.html">Support</a> &nbsp; <a href="babymonitor/privacy.html">Privacy</a></p>\n<h2>ReadAloud for iPhone</h2>\n<p><a href="readaloud/support.html">Support</a> &nbsp; <a href="readaloud/privacy.html">Privacy</a></p>'),
+ "index.html": page("Apps", '<h1>Apps</h1>\n<h2>Meter Remote for iPhone and iPad</h2>\n<p><a href="meter-remote/support.html">Support</a> &nbsp; <a href="meter-remote/privacy.html">Privacy</a></p>\n<h2>Remote for Onkyo for Mac</h2>\n<p><a href="remote-for-onkyo/support.html">Support</a> &nbsp; <a href="remote-for-onkyo/privacy.html">Privacy</a></p>\n<h2>ZenTime for iPhone</h2>\n<p><a href="zentime/support.html">Support</a> &nbsp; <a href="zentime/privacy.html">Privacy</a></p>\n<h2>Lakeridge Lights for iPhone and iPad</h2>\n<p><a href="lakeridge-lights/support.html">Support</a> &nbsp; <a href="lakeridge-lights/privacy.html">Privacy</a></p>\n<h2>PracticeLog for iPhone</h2>\n<p><a href="practicelog/support.html">Support</a> &nbsp; <a href="practicelog/privacy.html">Privacy</a></p>\n<h2>VoiceFix for iPhone</h2>\n<p><a href="voicefix/support.html">Support</a> &nbsp; <a href="voicefix/privacy.html">Privacy</a></p>\n<h2>WindDown for iPhone</h2>\n<p><a href="winddown/support.html">Support</a> &nbsp; <a href="winddown/privacy.html">Privacy</a></p>\n<h2>BabyMonitor for iPhone</h2>\n<p><a href="babymonitor/support.html">Support</a> &nbsp; <a href="babymonitor/privacy.html">Privacy</a></p>\n<h2>ReadAloud for iPhone</h2>\n<p><a href="readaloud/support.html">Support</a> &nbsp; <a href="readaloud/privacy.html">Privacy</a></p>\n<h2>Hum for iPhone</h2>\n<p><a href="tinnitus/support.html">Support</a> &nbsp; <a href="tinnitus/privacy.html">Privacy</a></p>'),
 }
 for p, t in pages.items():
     if re.search(r"[\w.+-]+@[\w-]+\.\w+", t): sys.exit(f"{p}: an e-mail address is in the page")
