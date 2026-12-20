@@ -1,0 +1,6 @@
+Demo voices: LibriVox, Short Poetry Collection 183, Public Domain Mark 1.0
+https://archive.org/details/spc183_1809_librivox
+  noise-*  01 All Things Bright and Beautiful   https://archive.org/download/spc183_1809_librivox/spc183_allthings_cc_64kb.mp3   from 0:18
+  echo-*   06 Bright Star                       https://archive.org/download/spc183_1809_librivox/spc183_brightstar_rd_64kb.mp3  from 0:18
+  both-*   14 Humdrum                           https://archive.org/download/spc183_1809_librivox/spc183_humdrum_wt_64kb.mp3     from 0:16
+13.5 s each. Noise and echo are ours; After is VoiceFix at full Strength. Made by voicefix/tools/web_demo.py (20 Dec 2026).
